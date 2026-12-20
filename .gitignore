@@ -1,0 +1,13 @@
+node_modules/
+video/out/
+*.mp4
+__pycache__/
+*.pyc
+.env
+.env.*
+# downloaded TTS voice models and regenerable audio renders
+production/voice/model/
+production/voice/voice_22050.wav
+production/audio/mix.wav
+production/audio/stem_*.wav
+production/audio/_cache/
