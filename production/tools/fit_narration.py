@@ -106,6 +106,7 @@ for k in range(NS - 1):  # sentences must not overlap in the source
     if S[k]["b"] > S[k + 1]["a"]: S[k]["b"] = S[k + 1]["a"]
 
 GAP, EARLY, LATE, INNER = 0.10, 0.30, 0.30, 0.10
+TAIL = float(os.environ.get("FIT_TAIL", 0.25))  # silence left after the last word (0.06: the video ends on it)
 def squeeze(sd):
     """the sentence's audio with its inner pauses cut to INNER s; returns (audio, map source-time -> squeezed-time)"""
     a, b = sd["a"], sd["b"]
@@ -145,7 +146,7 @@ def schedule(T):
         st = max(prev_end + GAP, cues[k] - EARLY) if prev_end + GAP > cues[k] - EARLY else cues[k]
         st = min(max(st, cues[k] - EARLY), max(st, cues[k]))
         st = cues[k] if prev_end + GAP <= cues[k] else st
-        lim = (cues[k + 1] + LATE - GAP) if k + 1 < NS else TOTAL - 0.25
+        lim = (cues[k + 1] + LATE - GAP) if k + 1 < NS else TOTAL - TAIL
         tk = max(T, durs[k] / max(0.3, lim - st))
         starts.append(st); tempos.append(tk); late = max(late, st - cues[k])
         prev_end = st + durs[k] / tk
@@ -156,6 +157,8 @@ for T in np.arange(1.0, 1.36, 0.005):
     score = T + 3 * (max(tp) - T) + 10 * max(0, late - LATE)  # gentlest tempo that stays even and on cue
     if best is None or score < best[0]: best = (score, T, st, tp)
 _, T, starts, tempos = best
+if os.environ.get("FIT_T"):  # force a base tempo; sentences that still do not fit get their own (local) speed-up
+    T = float(os.environ["FIT_T"]); starts, tempos, _ = schedule(T)
 y = np.zeros(int(TOTAL * SR) + SR)
 words, rep = [], [f"Uniform tempo {T:.3f}", "", "| # | raw s | squeezed s | tempo | start vs cue s | text |", "|---|---|---|---|---|---|"]
 for k, sd in enumerate(S):

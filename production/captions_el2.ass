@@ -1,0 +1,89 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,120,&H00FFFFFF,&H00FFFFFF,&H00241726,&H80000000,0,0,0,0,100,100,0,0,1,6,4,2,110,110,700,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.17,Cap,,0,0,0,,Britain and America
+Dialogue: 0,0:00:01.17,0:00:02.19,Cap,,0,0,0,,nearly went to war
+Dialogue: 0,0:00:02.19,0:00:03.15,Cap,,0,0,0,,because one farmer
+Dialogue: 0,0:00:03.15,0:00:04.05,Cap,,0,0,0,,shot one pig
+Dialogue: 0,0:00:04.05,0:00:05.38,Cap,,0,0,0,,It's 1859
+Dialogue: 0,0:00:05.38,0:00:05.86,Cap,,0,0,0,,on a tiny
+Dialogue: 0,0:00:05.86,0:00:07.06,Cap,,0,0,0,,island between Canada
+Dialogue: 0,0:00:07.06,0:00:08.41,Cap,,0,0,0,,and the United States
+Dialogue: 0,0:00:08.41,0:00:09.31,Cap,,0,0,0,,and both countries
+Dialogue: 0,0:00:09.31,0:00:10.72,Cap,,0,0,0,,are sure it's theirs
+Dialogue: 0,0:00:10.93,0:00:11.83,Cap,,0,0,0,,An American farmer
+Dialogue: 0,0:00:11.83,0:00:12.69,Cap,,0,0,0,,catches a British
+Dialogue: 0,0:00:12.69,0:00:14.13,Cap,,0,0,0,,pig eating his potatoes
+Dialogue: 0,0:00:14.13,0:00:15.06,Cap,,0,0,0,,so he shoots it
+Dialogue: 0,0:00:15.06,0:00:16.00,Cap,,0,0,0,,He offers the owner
+Dialogue: 0,0:00:16.00,0:00:16.74,Cap,,0,0,0,,ten dollars
+Dialogue: 0,0:00:16.74,0:00:17.24,Cap,,0,0,0,,The owner wants
+Dialogue: 0,0:00:17.24,0:00:17.92,Cap,,0,0,0,,a hundred
+Dialogue: 0,0:00:17.92,0:00:18.76,Cap,,0,0,0,,The British threaten
+Dialogue: 0,0:00:18.76,0:00:19.49,Cap,,0,0,0,,to arrest him
+Dialogue: 0,0:00:19.49,0:00:20.23,Cap,,0,0,0,,so the Americans
+Dialogue: 0,0:00:20.23,0:00:20.49,Cap,,0,0,0,,send in
+Dialogue: 0,0:00:20.49,0:00:21.93,Cap,,0,0,0,,sixty-four soldiers
+Dialogue: 0,0:00:21.93,0:00:22.55,Cap,,0,0,0,,Britain answers
+Dialogue: 0,0:00:22.55,0:00:23.54,Cap,,0,0,0,,with warships
+Dialogue: 0,0:00:23.54,0:00:24.96,Cap,,0,0,0,,America sends more men
+Dialogue: 0,0:00:24.96,0:00:25.73,Cap,,0,0,0,,until four hundred
+Dialogue: 0,0:00:25.73,0:00:26.89,Cap,,0,0,0,,and sixty-one soldiers
+Dialogue: 0,0:00:26.89,0:00:27.89,Cap,,0,0,0,,are digging in with
+Dialogue: 0,0:00:27.89,0:00:28.57,Cap,,0,0,0,,cannons aimed at
+Dialogue: 0,0:00:28.57,0:00:29.11,Cap,,0,0,0,,the bay
+Dialogue: 0,0:00:29.11,0:00:30.11,Cap,,0,0,0,,The British governor
+Dialogue: 0,0:00:30.11,0:00:30.84,Cap,,0,0,0,,wants them thrown
+Dialogue: 0,0:00:30.84,0:00:31.78,Cap,,0,0,0,,off the island
+Dialogue: 0,0:00:31.78,0:00:33.13,Cap,,0,0,0,,But the admiral refuses
+Dialogue: 0,0:00:33.13,0:00:34.13,Cap,,0,0,0,,saying he won't drag
+Dialogue: 0,0:00:34.13,0:00:34.91,Cap,,0,0,0,,two great nations
+Dialogue: 0,0:00:34.91,0:00:35.55,Cap,,0,0,0,,into a war
+Dialogue: 0,0:00:35.55,0:00:36.45,Cap,,0,0,0,,over a squabble
+Dialogue: 0,0:00:36.45,0:00:37.25,Cap,,0,0,0,,about a pig
+Dialogue: 0,0:00:37.25,0:00:37.78,Cap,,0,0,0,,Luckily
+Dialogue: 0,0:00:37.78,0:00:39.07,Cap,,0,0,0,,nobody fired a shot
+Dialogue: 0,0:00:39.07,0:00:39.79,Cap,,0,0,0,,Unluckily
+Dialogue: 0,0:00:39.79,0:00:41.11,Cap,,0,0,0,,nobody went home either
+Dialogue: 0,0:00:41.11,0:00:41.49,Cap,,0,0,0,,You see
+Dialogue: 0,0:00:41.49,0:00:42.09,Cap,,0,0,0,,the treaty said the
+Dialogue: 0,0:00:42.09,0:00:42.97,Cap,,0,0,0,,border ran down
+Dialogue: 0,0:00:42.97,0:00:43.55,Cap,,0,0,0,,the middle of
+Dialogue: 0,0:00:43.55,0:00:44.31,Cap,,0,0,0,,the channel
+Dialogue: 0,0:00:44.31,0:00:44.73,Cap,,0,0,0,,But there were
+Dialogue: 0,0:00:44.73,0:00:45.46,Cap,,0,0,0,,two channels
+Dialogue: 0,0:00:45.46,0:00:46.14,Cap,,0,0,0,,and the island
+Dialogue: 0,0:00:46.14,0:00:47.28,Cap,,0,0,0,,sat right between them
+Dialogue: 0,0:00:47.28,0:00:48.00,Cap,,0,0,0,,It's like a deed
+Dialogue: 0,0:00:48.00,0:00:48.86,Cap,,0,0,0,,that says your yard
+Dialogue: 0,0:00:48.86,0:00:49.78,Cap,,0,0,0,,ends at the hedge
+Dialogue: 0,0:00:49.78,0:00:50.37,Cap,,0,0,0,,when there are
+Dialogue: 0,0:00:50.37,0:00:51.15,Cap,,0,0,0,,two hedges
+Dialogue: 0,0:00:51.15,0:00:51.58,Cap,,0,0,0,,and the pig
+Dialogue: 0,0:00:51.58,0:00:52.74,Cap,,0,0,0,,is standing in between
+Dialogue: 0,0:00:52.74,0:00:53.54,Cap,,0,0,0,,So both armies
+Dialogue: 0,0:00:53.54,0:00:54.42,Cap,,0,0,0,,just stayed
+Dialogue: 0,0:00:54.42,0:00:55.48,Cap,,0,0,0,,For twelve years
+Dialogue: 0,0:00:55.48,0:00:56.38,Cap,,0,0,0,,One camp at each end
+Dialogue: 0,0:00:56.38,0:00:57.17,Cap,,0,0,0,,of the island
+Dialogue: 0,0:00:57.17,0:00:58.05,Cap,,0,0,0,,visiting each other
+Dialogue: 0,0:00:58.05,0:00:59.06,Cap,,0,0,0,,for holidays
+Dialogue: 0,0:00:59.06,0:00:59.73,Cap,,0,0,0,,In the end
+Dialogue: 0,0:00:59.73,0:01:00.46,Cap,,0,0,0,,they asked the German
+Dialogue: 0,0:01:00.46,0:01:01.16,Cap,,0,0,0,,Kaiser to pick
+Dialogue: 0,0:01:01.16,0:01:01.92,Cap,,0,0,0,,a channel
+Dialogue: 0,0:01:01.92,0:01:02.41,Cap,,0,0,0,,and he gave
+Dialogue: 0,0:01:02.41,0:01:03.64,Cap,,0,0,0,,the island to America
+Dialogue: 0,0:01:03.64,0:01:04.62,Cap,,0,0,0,,The only casualty
+Dialogue: 0,0:01:04.62,0:01:05.19,Cap,,0,0,0,,of the entire
+Dialogue: 0,0:01:05.19,0:01:06.41,Cap,,0,0,0,,war was the pig

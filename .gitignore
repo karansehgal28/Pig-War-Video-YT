@@ -15,3 +15,5 @@ production/audio/_cache/
 # the uploaded ElevenLabs narration and its derived audio (kept out of the public repo)
 /production/voice_el/*.wav
 /production/audio/mix_el.wav
+/production/voice_el2/*.wav
+/production/audio/mix_el2.wav
