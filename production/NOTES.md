@@ -17,3 +17,11 @@
   Output `audio/mix.wav` 66.067 s, -15 LUFS, -1.8 dBTP; stems + `cues.md`.
 - Render: `video/scripts/render_pigwar_chunks.sh` (5 chunks, 2K, swangle, concurrency 3, ~5 s/frame on 4 CPU cores).
   Remotion 4.0.550 rejects --scale 1.3333 (non-integer height): use --scale=1.3333333333333333.
+
+## Final render (2026-12-20)
+- 5 chunks, 1982 frames at 1440x2560, ~6 s/frame on 4 CPU cores with software GL (about 3 h in all).
+- Chunks that start inside a crossfade build two worlds on their first frame: render with `--timeout=300000`.
+- Join: ffmpeg concat (`-c copy`, video only), then mux `production/audio/mix.wav` (AAC 256k, 48 kHz, faststart).
+- QA (`scripts/short_qa.py`): 66.067 s, -15.0 LUFS, LRA 2.1, peak -1.8 dB; no black / white / frozen frames, no
+  silences. Flagged "pops" at frames 92-93 and 431-436 are the two planned musket shots (flash + camera kick).
+- Final file: `video/out/pigwar/final.mp4` (79 MB; not committed: too big for a normal git commit).
