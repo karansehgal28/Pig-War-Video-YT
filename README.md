@@ -4,6 +4,16 @@
 Flat 2D cartoon characters in a colourful 3D toon world, rendered with three.js inside Remotion, with synthesized
 narration, sound effects and an original score.
 
+## Make another short like this
+The `cartoon-3d-short` skill is in `.claude/skills/cartoon-3d-short/` (Claude Code picks it up in this repo). Ask Claude
+for "a short like the pig war video about ..." and it follows the skill: facts and script (you approve it), voice, shot
+plan, stills, sound, 2K render, captions and QA. New shorts go in `video/src/videos/<slug>/` and `shorts/<slug>/`:
+```bash
+cd video && ./scripts/new_short.sh <slug> <Name>      # scaffold from the Pig War short (or add: bridge)
+./scripts/render_chunks.sh <Name>Short <slug> <frames> # resumable 2K render
+./scripts/finish.sh <slug> ../shorts/<slug>/audio/mix.wav [captions.ass]
+```
+
 ## Layout
 | Path | What it is |
 |---|---|
@@ -14,7 +24,8 @@ narration, sound effects and an original score.
 | `production/audio/` | `pw_audio.py` (score + SFX + mix) and the synth/DSP modules it uses; `cues.md` |
 | `video/` | The Remotion project: composition `PigWarShort` in `src/videos/pigwar/` (the `bridge/` template it was built from is kept alongside) |
 | `video/public/bridge/kenney/` | Kenney Nature Kit + Fantasy Town Kit models (CC0, licence files included) |
-| `video/scripts/` | Stills, side-by-side sheets, frame QA, and `render_pigwar_chunks.sh` for the final 2K render |
+| `video/scripts/` | Scaffold (`new_short.sh`), stills, side-by-side sheets, chunked 2K render, join/mux (`finish.sh`), frame QA |
+| `.claude/skills/cartoon-3d-short/` | The skill: full pipeline, rules, look values, style references |
 
 ## Rebuild
 ```bash
