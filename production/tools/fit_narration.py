@@ -146,6 +146,7 @@ def schedule(T):
         st = max(prev_end + GAP, cues[k] - EARLY) if prev_end + GAP > cues[k] - EARLY else cues[k]
         st = min(max(st, cues[k] - EARLY), max(st, cues[k]))
         st = cues[k] if prev_end + GAP <= cues[k] else st
+        if k == NS - 1: st = max(prev_end + GAP, cues[k] - EARLY)  # the last line takes any room before its cue (the video ends on it)
         lim = (cues[k + 1] + LATE - GAP) if k + 1 < NS else TOTAL - TAIL
         tk = max(T, durs[k] / max(0.3, lim - st))
         starts.append(st); tempos.append(tk); late = max(late, st - cues[k])

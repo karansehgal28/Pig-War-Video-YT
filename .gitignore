@@ -17,3 +17,5 @@ production/audio/_cache/
 /production/audio/mix_el.wav
 /production/voice_el2/*.wav
 /production/audio/mix_el2.wav
+/production/voice_el3/*.wav
+/production/audio/mix_el3.wav
