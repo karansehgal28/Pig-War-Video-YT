@@ -1,6 +1,6 @@
 # Cartoon 3D short: project setup
 
-- Skill installed at `~/.claude/skills/cartoon-3d-short/` (source: `/home/user/skills/claude-animated-shorts-main`).
+- Skill: `.claude/skills/cartoon-3d-short/` in this repo (adapted from the MIT claude-animated-shorts skill).
 - Remotion 4 project with three.js. The bridge template is copied to `src/videos/bridge/` and registered as `BridgeShort` in `src/Root.tsx`.
 - Helper scripts are in `scripts/`. `bridge-stills.mjs` was adapted for Linux: set `CHROME_PATH` to use a specific browser, and `REMOTION_GL=swangle` for software GL when there is no GPU.
 - Python: numpy, scipy, Pillow. Also ffmpeg/ffprobe.
