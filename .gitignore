@@ -11,3 +11,4 @@ production/voice/voice_22050.wav
 production/audio/mix.wav
 production/audio/stem_*.wav
 production/audio/_cache/
+/production/audio/mix_novoice.wav

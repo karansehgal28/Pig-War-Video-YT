@@ -259,7 +259,7 @@ def duck(words, depth=-3.0, pre=0.08, post=0.12):
     env = ndimage.uniform_filter1d(env, ns(0.25), mode="nearest")
     return dbg(depth * env)
 
-def main():
+def main(voice=True):
     words = T.words(os.path.join(ROOT, "voice", "words.json"))
     vx, sr = read_wav(os.path.join(ROOT, "voice", "voice.wav")); assert sr == SR
     v = np.zeros(N); vm = vx.mean(0); v[: min(N, len(vm))] = vm[:N]; v = st(v)
@@ -269,20 +269,21 @@ def main():
     s = sfx(words)
     Lv = integrated(v)
     # template balance: music ~-10 LU and SFX ~-12 LU under the voice; user standard: music +3 dB, SFX -6 dB
-    m = m * dbg(Lv - 10.0 + 3.0 - integrated(m)) * duck(words)[None, :]
+    m = m * dbg(Lv - 10.0 + 3.0 - integrated(m)) * (duck(words)[None, :] if voice else 1.0)
     s = s * dbg(Lv - 12.0 - 6.0 - integrated(s))
-    y = v + m + s
+    y = (v if voice else 0) + m + s
     y = y * dbg(-15.0 - integrated(y))
     y = limiter(y, -1.2)
     y = fades(y, 0.005, 0.05) if y.ndim == 1 else np.stack([fades(c, 0.005, 0.05) for c in y])
-    write_wav(os.path.join(HERE, "mix.wav"), y)
-    write_wav(os.path.join(HERE, "stem_voice.wav"), v); write_wav(os.path.join(HERE, "stem_music.wav"), m); write_wav(os.path.join(HERE, "stem_sfx.wav"), s)
-    with open(os.path.join(HERE, "cues.md"), "w") as f:
+    write_wav(os.path.join(HERE, "mix.wav" if voice else "mix_novoice.wav"), y)
+    if voice: write_wav(os.path.join(HERE, "stem_voice.wav"), v); write_wav(os.path.join(HERE, "stem_music.wav"), m); write_wav(os.path.join(HERE, "stem_sfx.wav"), s)
+    with open(os.path.join(HERE, "cues.md" if voice else "cues_novoice.md"), "w") as f:
         f.write("# The War Over One Pig - sound cues\n\n")
         for t, c in sorted(b.cues): f.write(f"- {t:6.2f} s  {c}\n")
         f.write(f"\nLevels: voice {Lv:.1f} LUFS (unchanged), music {integrated(m):.1f}, sfx {integrated(s):.1f}, mix {integrated(y):.1f} LUFS, "
                 f"true peak {true_peak(y):.2f} dBTP, length {y.shape[1]/SR:.3f} s\n")
-    print(open(os.path.join(HERE, "cues.md")).read().splitlines()[-1])
+    print(open(os.path.join(HERE, "cues.md" if voice else "cues_novoice.md")).read().splitlines()[-1])
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(voice="--no-voice" not in sys.argv)  # --no-voice: music + SFX only, no speech ducking
