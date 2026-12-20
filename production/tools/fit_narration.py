@@ -106,6 +106,8 @@ for k in range(NS - 1):  # sentences must not overlap in the source
     if S[k]["b"] > S[k + 1]["a"]: S[k]["b"] = S[k + 1]["a"]
 
 GAP, EARLY, LATE, INNER = 0.10, 0.30, 0.30, 0.10
+# time-stretch: "atempo" (WSOLA, built for speech: keeps a voice dry) or "rubberband" (phase vocoder: can sound phasey / echoey on speech)
+STRETCH = os.environ.get("FIT_STRETCH", "atempo")
 TAIL = float(os.environ.get("FIT_TAIL", 0.25))  # silence left after the last word (0.06: the video ends on it)
 def squeeze(sd):
     """the sentence's audio with its inner pauses cut to INNER s; returns (audio, map source-time -> squeezed-time)"""
@@ -168,7 +170,7 @@ for k, sd in enumerate(S):
         tmp_in, tmp_out = os.path.join(out, "_seg.wav"), os.path.join(out, "_seg_fit.wav")
         with wave.open(tmp_in, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(seg, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp_in, "-af", f"rubberband=tempo={tempo:.4f}:pitch=1:formant=preserved:pitchq=quality:window=standard:smoothing=on",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp_in, "-af", (f"atempo={tempo:.4f}" if STRETCH == "atempo" else f"rubberband=tempo={tempo:.4f}:pitch=1:formant=preserved:pitchq=quality:window=standard:smoothing=on"),
                         tmp_out], check=True)
         seg = read(tmp_out)
     fade = int(0.008 * SR)

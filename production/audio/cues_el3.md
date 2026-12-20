@@ -8,4 +8,4 @@
 -  56.60 s  party: tutti theme A1-A2 + whistlers, cymbal on 'visiting'
 -  63.75 s  ending: music box lullaby, triangle + glock on the last 'pig'
 
-Levels: voice -28.9 LUFS (unchanged), music -38.8, sfx -46.9, mix -15.2 LUFS, true peak -1.20 dBTP, length 66.067 s
+Levels: voice -27.9 LUFS (unchanged), music -37.8, sfx -45.9, mix -15.1 LUFS, true peak -1.20 dBTP, length 66.067 s
