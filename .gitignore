@@ -12,3 +12,6 @@ production/audio/mix.wav
 production/audio/stem_*.wav
 production/audio/_cache/
 /production/audio/mix_novoice.wav
+# the uploaded ElevenLabs narration and its derived audio (kept out of the public repo)
+/production/voice_el/*.wav
+/production/audio/mix_el.wav

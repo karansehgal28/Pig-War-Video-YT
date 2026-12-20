@@ -2,7 +2,7 @@
 // layout, and the camera grammar from the bridge short (smootherstep glides 18-40 f, cuts on big reframes, every hold
 // pushes in, flip kicks on impacts, no hand-held float).
 export const FPS = 30;
-export const TOTAL = 1982; // 66.06 s of voice
+export const TOTAL = 2022; // 67.4 s: room for the ElevenLabs narration's last line (was 1982)
 export const D0 = 2.0; // island top above the sea (m)
 export type V3 = [number, number, number];
 
@@ -91,7 +91,7 @@ export const BEAT = {
   middle: 43.14, channel1: 43.65, two: 44.69, island: 45.68,
   hedge: 49.33, twoHedges: 50.21, pigBetween: 51.14,
   stayed: 53.83, twelve: 54.63, visiting: 57.17,
-  kaiser: 60.54, pick: 61.03, gave: 62.15, america: 63.07, casualty: 64.03, lastPig: 65.55,
+  kaiser: 60.54, pick: 61.03, gave: 62.15, america: 63.07, casualty: 64.03, lastPig: 66.17,
 };
 /** map board state: 0 plain map + treaty, 1 one line "down the middle", 2 both channels lit, 3 island pulses, 4 Haro chosen + island American */
 export const mapState = (t: number) => (t >= BEAT.gave - 0.07 ? 4 : t >= BEAT.island - 0.07 ? 3 : t >= BEAT.two - 0.07 ? 2 : t >= BEAT.channel1 - 0.07 ? 1 : 0);

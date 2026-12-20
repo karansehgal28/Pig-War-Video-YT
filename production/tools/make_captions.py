@@ -1,6 +1,7 @@
 # Captions for "The War Over One Pig": words.json timing + the script's own spelling and punctuation -> ASS file.
 # Style: Inter SemiBold, white, thin dark outline + soft shadow, 1-3 words per caption, centred in the lower third.
-# Usage: python3 make_captions.py <SCRIPT.md> <words.json> <out.ass>
+# Usage: python3 make_captions.py <SCRIPT.md> <words.json> <out.ass> [voice.wav]
+#   voice.wav (optional): a caption that would start in a pause moves to the voice onset (within 0.4 s)
 import json, re, sys
 
 script, words_path, out = sys.argv[1:4]
@@ -40,10 +41,27 @@ def ts(t):
 def clean(s):  # keep the script's words, drop sentence-final full stops and commas for a calm look
     return re.sub(r"[.,;:]+$", "", s)
 
+onset = None
+if len(sys.argv) > 4:
+    import wave
+    import numpy as np
+    w = wave.open(sys.argv[4]); SR = w.getframerate()
+    x = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, w.getnchannels()).mean(1) / 32768
+    voiced = lambda t: 20 * np.log10(np.sqrt(np.mean(x[int(t * SR): int((t + 0.05) * SR)] ** 2)) + 1e-9) > -40
+    def onset(t):
+        """if a pause starts within 0.2 s of t (the previous word fading out), move t to where the voice resumes"""
+        steps = [t + 0.05 * k for k in range(0, 10)]
+        quiet = next((k for k in range(0, 5) if not voiced(steps[k])), None)
+        if quiet is None: return t
+        back = next((k for k in range(quiet + 1, 10) if voiced(steps[k])), None)
+        return steps[back] - 0.03 if back is not None else t
+starts = [c[0][1]["s"] - 0.03 for c in merged]
+if onset:
+    starts = [onset(t) for t in starts]
 lines = []
 for i, c in enumerate(merged):
-    a = c[0][1]["s"] - 0.03
-    b = merged[i + 1][0][1]["s"] - 0.03 if i + 1 < len(merged) else c[-1][1]["e"] + 0.4
+    a = starts[i]
+    b = starts[i + 1] if i + 1 < len(merged) else c[-1][1]["e"] + 0.4
     b = min(b, c[-1][1]["e"] + 0.6)  # do not linger through pauses
     txt = " ".join(t for t, _ in c[:-1]) + (" " if len(c) > 1 else "") + clean(c[-1][0])
     lines.append(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{txt}")

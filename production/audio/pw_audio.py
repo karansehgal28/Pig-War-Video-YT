@@ -260,8 +260,9 @@ def duck(words, depth=-3.0, pre=0.08, post=0.12):
     return dbg(depth * env)
 
 def main(voice=True):
-    words = T.words(os.path.join(ROOT, "voice", "words.json"))
-    vx, sr = read_wav(os.path.join(ROOT, "voice", "voice.wav")); assert sr == SR
+    # PW_VOICE / PW_WORDS: another narration (e.g. production/voice_el/voice_polished.wav + words.json); PW_TAG names the outputs
+    words = T.words(os.environ.get("PW_WORDS", os.path.join(ROOT, "voice", "words.json")))
+    vx, sr = read_wav(os.environ.get("PW_VOICE", os.path.join(ROOT, "voice", "voice.wav"))); assert sr == SR
     v = np.zeros(N); vm = vx.mean(0); v[: min(N, len(vm))] = vm[:N]; v = st(v)
     b = score()
     m, levels = Mu.render(b, ref=-20.0)
@@ -275,14 +276,15 @@ def main(voice=True):
     y = y * dbg(-15.0 - integrated(y))
     y = limiter(y, -1.2)
     y = fades(y, 0.005, 0.05) if y.ndim == 1 else np.stack([fades(c, 0.005, 0.05) for c in y])
-    write_wav(os.path.join(HERE, "mix.wav" if voice else "mix_novoice.wav"), y)
-    if voice: write_wav(os.path.join(HERE, "stem_voice.wav"), v); write_wav(os.path.join(HERE, "stem_music.wav"), m); write_wav(os.path.join(HERE, "stem_sfx.wav"), s)
-    with open(os.path.join(HERE, "cues.md" if voice else "cues_novoice.md"), "w") as f:
+    tag = os.environ.get("PW_TAG", "")
+    write_wav(os.path.join(HERE, ("mix" if voice else "mix_novoice") + tag + ".wav"), y)
+    if voice and not tag: write_wav(os.path.join(HERE, "stem_voice.wav"), v); write_wav(os.path.join(HERE, "stem_music.wav"), m); write_wav(os.path.join(HERE, "stem_sfx.wav"), s)
+    with open(os.path.join(HERE, ("cues" if voice else "cues_novoice") + tag + ".md"), "w") as f:
         f.write("# The War Over One Pig - sound cues\n\n")
         for t, c in sorted(b.cues): f.write(f"- {t:6.2f} s  {c}\n")
         f.write(f"\nLevels: voice {Lv:.1f} LUFS (unchanged), music {integrated(m):.1f}, sfx {integrated(s):.1f}, mix {integrated(y):.1f} LUFS, "
                 f"true peak {true_peak(y):.2f} dBTP, length {y.shape[1]/SR:.3f} s\n")
-    print(open(os.path.join(HERE, "cues.md" if voice else "cues_novoice.md")).read().splitlines()[-1])
+    print(open(os.path.join(HERE, ("cues" if voice else "cues_novoice") + tag + ".md")).read().splitlines()[-1])
 
 if __name__ == "__main__":
     import sys
